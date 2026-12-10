@@ -1,5 +1,5 @@
 ﻿using Avalonia;
-using Avalonia.ReactiveUI;
+using ReactiveUI.Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using System.Collections.Generic;
 using System;
@@ -28,7 +28,7 @@ class Program
                 .UsePlatformDetect()
                 .WithInterFont()
                 .LogToTrace()
-                .UseReactiveUI()
+                .UseReactiveUI(_ => { })
                 .With(new X11PlatformOptions
                 {
                     RenderingMode = renders
