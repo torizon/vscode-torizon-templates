@@ -14,3 +14,17 @@ The deployable package is then copied into the running debug container using **s
 Finally, remote debugging is performed by attaching to the Visual Studio Debugger (vsdbg) on the running container on the device using a [VSCode feature called Pipe Transport](https://code.visualstudio.com/docs/cpp/pipe-transport). The tasks that perform the debugging are those present in the **launch.json** file.
 
 The source code of the template is inspired by the one created following the [instructions from the Avalonia UI documentation](https://docs.avaloniaui.net/tutorials/todo-list-app/creating-a-new-project#net-core-cli).
+
+## Frame Buffer or DRM
+
+The application renders directly to the display, without a Wayland compositor. The backend is selected by environment variables set in the **Dockerfile** (release) and in the **env** of the configurations in **.vscode/launch.json** (debug):
+
+- **AVALONIA_FB=true** (default): renders to the frame buffer device **/dev/fb0**.
+- **AVALONIA_DRM=true**: renders using DRM/KMS with EGL. **AVALONIA_FB** takes precedence, so remove it or set it to **false**.
+
+When using DRM, the first **/dev/dri/cardX** with display outputs is used. On SoCs with more than one display controller, this may not be the card your display is connected to. In this case, set **AVALONIA_DRM_CARD** to the card to use, for example:
+
+```dockerfile
+ENV AVALONIA_DRM=true
+ENV AVALONIA_DRM_CARD=/dev/dri/card1
+```
