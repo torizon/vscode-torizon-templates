@@ -1,2 +1,6 @@
 [
+    {
+        "source": ".conf/open-app-page.xsh",
+        "target": ".conf/open-app-page.xsh"
+    }
 ]

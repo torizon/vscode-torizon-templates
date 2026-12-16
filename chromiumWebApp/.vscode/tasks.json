@@ -88,13 +88,16 @@
         },
         {
             "label": "cdp-ready",
-            "detail": "Wait for Chromium CDP, navigate to app, signal VSCode to attach",
+            "detail": "Signal VSCode to attach to Chromium, then open the app once the debugger is attached",
             "hide": true,
-            "command": "bash",
+            "command": "xonsh",
             "type": "shell",
             "args": [
-                "-lc",
-                "echo CDP ready; sleep ${config:wait_sync}; curl -sf -X PUT \"http://${config:torizon_ip}:${config:torizon_debug_port2}/json/new?file://${config:torizon_app_root}/src/index.html\""
+                "${workspaceFolder}/.conf/open-app-page.xsh",
+                "${config:torizon_ip}",
+                "${config:torizon_debug_port2}",
+                "file://${config:torizon_app_root}/src/index.html",
+                "${config:wait_sync}"
             ],
             "dependsOrder": "sequence",
             "isBackground": true,
