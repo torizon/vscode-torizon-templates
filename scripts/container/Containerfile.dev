@@ -63,7 +63,9 @@ VOLUME /run/user/${UID}/wayland-0:/run/user/${UID}/wayland-0
 VOLUME /var/run/docker.sock:/var/run/docker.sock
 
 # use docker daemon and tools
-COPY --from=docker:dind /usr/local/bin/containerd /usr/local/bin/
+# NOTE: since Docker 29 the docker:dind image no longer ships a standalone
+# containerd binary: dockerd starts an embedded containerd when none is found
+# in $PATH, so there is nothing to copy for it anymore
 COPY --from=docker:dind /usr/local/bin/runc /usr/local/bin/
 COPY --from=docker:dind /usr/local/bin/dockerd /usr/local/bin/
 COPY --from=docker:dind /usr/local/bin/docker /usr/local/bin/
