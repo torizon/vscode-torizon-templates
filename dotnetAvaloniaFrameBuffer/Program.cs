@@ -2,7 +2,7 @@
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Logging;
-using Avalonia.ReactiveUI;
+using ReactiveUI.Avalonia;
 using Avalonia.Controls;
 using Avalonia.Skia;
 using Avalonia.Dialogs;
@@ -24,8 +24,9 @@ class Program
             return builder.StartLinuxFbDev(args, "/dev/fb0", 1);
         } else if (Environment.GetEnvironmentVariable("AVALONIA_DRM") == "true") {
             // let's use the DRM with EGL
-            // FIXME: the index of the /dev/dri/cardX is not always 1 (it's depending on the hardware)
-            return builder.StartLinuxDrm(args, "/dev/dri/card1", 1);
+            // without AVALONIA_DRM_CARD, the first /dev/dri/cardX with a display output is used
+            var card = Environment.GetEnvironmentVariable("AVALONIA_DRM_CARD");
+            return builder.StartLinuxDrm(args, card, 1);
         }
 
         throw new Exception("Please set AVALONIA_FB or AVALONIA_DRM environment variables to true");
@@ -37,6 +38,6 @@ class Program
             .UsePlatformDetect()
             .UseSkia()
             .LogToTrace()
-            .UseReactiveUI()
+            .UseReactiveUI(_ => { })
             .UseManagedSystemDialogs();
 }

@@ -140,7 +140,7 @@ if telemetry:
             "dateTime": date.today().isoformat()
         })
 
-        _conn = http.client.HTTPConnection("ec2-3-133-114-116.us-east-2.compute.amazonaws.com")
+        _conn = http.client.HTTPConnection("ec2-13-184-125-231.us-east-2.compute.amazonaws.com")
         _conn.request(
             "GET", f"/api/Template/plus?{_query}"
         )

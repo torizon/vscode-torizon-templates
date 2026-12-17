@@ -321,7 +321,7 @@
                     "cwd": "${workspaceFolder}"
                 },
 				"args": [
-					"DOCKER_LOGIN=${config:host_ip}:5002",
+					"DOCKER_LOGIN=localhost:5002",
 					"TAG=${config:docker_tag}",
 					"GPU=${config:torizon_gpu}",
 					"DEBUG_SSH_PORT=1",
@@ -359,7 +359,7 @@
                     "cwd": "${workspaceFolder}"
                 },
 				"args": [
-					"DOCKER_LOGIN=${config:host_ip}:5002",
+					"DOCKER_LOGIN=localhost:5002",
 					"TAG=${config:docker_tag}",
 					"GPU=${config:torizon_gpu}",
 					"DEBUG_SSH_PORT=1",
